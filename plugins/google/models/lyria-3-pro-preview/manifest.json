@@ -1,0 +1,21 @@
+{
+	"id": "lyria-3-pro-preview",
+	"name": "Lyria 3 Pro Preview",
+	"type": "text-to-audio-model",
+	"authentication": "api-key",
+	"url": "https://generativelanguage.googleapis.com/v1beta/openai",
+	"metadata": {
+		"documentationUrl": "https://ai.google.dev/gemini-api/docs",
+		"documentationStatus": "verified",
+		"inputs": {
+			"prompt": {
+				"type": "string",
+				"required": true
+			},
+			"response_format": {
+				"type": "object"
+			}
+		}
+	},
+	"location": "remote"
+}

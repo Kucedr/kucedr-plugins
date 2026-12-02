@@ -6,12 +6,20 @@
 	"description": "Fast speech-to-text transcription and text-to-speech.",
 	"categories": [
 		"TTS",
-		"STT"
+		"STT",
+		"REALTIME"
 	],
 	"author": "Harald Bregu",
+	"website": "https://deepgram.com",
 	"icon": "deepgram.svg",
-	"authentication": "api-key",
 	"apiKeyUrl": "https://console.deepgram.com",
-	"icon_dark_url": "/assets/deepgram.svg",
-	"icon_light_url": "/assets/deepgram.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"apiKey": { "type": "string", "title": "API key", "format": "password" }
+			},
+			"required": ["apiKey"]
+		}
+	}
 }

@@ -5,8 +5,8 @@ import { REGISTRY } from './registry.jsx';
 
 const PLACES = {
 	fill: 'relative min-h-0 flex-1 overflow-hidden rounded-lg',
-	stretch: 'flex min-h-0 flex-1 flex-col justify-center-safe overflow-auto [scrollbar-width:thin]',
-	center: 'flex min-h-0 flex-1 items-center-safe justify-center-safe overflow-auto [scrollbar-width:thin]',
+	stretch: 'flex min-h-0 flex-1 flex-col justify-center-safe',
+	center: 'flex min-h-0 flex-1 items-center-safe justify-center-safe',
 };
 
 class Boundary extends Component {
@@ -23,6 +23,17 @@ class Boundary extends Component {
 const { component, props = {} } = JSON.parse(document.getElementById('dither-input').textContent);
 const Dither = REGISTRY[component];
 const { place } = CATALOG[component];
+
+if (place === 'fill') {
+	document.documentElement.classList.add('fill');
+} else {
+	new ResizeObserver(() =>
+		parent.postMessage(
+			{ type: 'kucedr:script-height', height: Math.ceil(Math.max(document.body.getBoundingClientRect().height, document.body.scrollHeight)) },
+			'*'
+		)
+	).observe(document.documentElement);
+}
 
 createRoot(document.getElementById('dither')).render(
 	<Boundary>

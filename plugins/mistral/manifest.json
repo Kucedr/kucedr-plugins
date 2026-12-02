@@ -11,9 +11,16 @@
 		"EMBEDDING"
 	],
 	"author": "Harald Bregu",
+	"website": "https://mistral.ai",
 	"icon": "mistral.svg",
-	"authentication": "api-key",
 	"apiKeyUrl": "https://console.mistral.ai/api-keys",
-	"icon_dark_url": "/assets/mistral.svg",
-	"icon_light_url": "/assets/mistral.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"apiKey": { "type": "string", "title": "API key", "format": "password" }
+			},
+			"required": ["apiKey"]
+		}
+	}
 }

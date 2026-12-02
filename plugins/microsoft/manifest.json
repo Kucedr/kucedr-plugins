@@ -8,22 +8,16 @@
 		"MCP"
 	],
 	"author": "Harald Bregu",
+	"website": "https://www.microsoft.com",
 	"icon": "microsoft.svg",
-	"authentication": "oauth2",
-	"icon_dark_url": "/assets/microsoft.svg",
-	"icon_light_url": "/assets/microsoft.svg",
-	"settings": [
-		{
-			"key": "tenant_id",
-			"label": "Tenant ID",
-			"type": "text",
-			"required": true
-		},
-		{
-			"key": "client_id",
-			"label": "Client ID",
-			"type": "text",
-			"required": true
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"tenant_id": { "type": "string", "title": "Tenant ID" },
+				"client_id": { "type": "string", "title": "Client ID" }
+			},
+			"required": ["tenant_id", "client_id"]
 		}
-	]
+	}
 }

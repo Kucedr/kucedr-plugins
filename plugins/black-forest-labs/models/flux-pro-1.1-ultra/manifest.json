@@ -1,0 +1,43 @@
+{
+	"id": "flux-pro-1.1-ultra",
+	"name": "FLUX1.1 [pro] Ultra",
+	"type": "text-to-image-model",
+	"authentication": "api-key",
+	"url": "https://api.bfl.ai/v1",
+	"metadata": {
+		"documentationUrl": "https://docs.bfl.ai/api-reference",
+		"documentationStatus": "verified",
+		"inputs": {
+			"prompt": {
+				"type": "string",
+				"required": true
+			},
+			"aspect_ratio": {
+				"type": "string",
+				"default": "16:9"
+			},
+			"seed": {
+				"type": "integer"
+			},
+			"output_format": {
+				"type": "string",
+				"default": "jpeg",
+				"enum": [
+					"jpeg",
+					"png"
+				]
+			},
+			"raw": {
+				"type": "boolean",
+				"default": false
+			},
+			"safety_tolerance": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 6,
+				"default": 2
+			}
+		}
+	},
+	"location": "remote"
+}

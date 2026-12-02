@@ -1,0 +1,41 @@
+{
+	"id": "gemini-3.8-flash-tts",
+	"name": "Gemini 3.8 Flash TTS",
+	"type": "text-to-speech-model",
+	"authentication": "api-key",
+	"url": "https://generativelanguage.googleapis.com/v1beta",
+	"metadata": {
+		"documentationUrl": "https://ai.google.dev/gemini-api/docs/generate-content/speech-generation",
+		"documentationStatus": "verified",
+		"inputs": {
+			"voiceName": {
+				"type": "string",
+				"default": "Kore"
+			},
+			"speechMetadata": {
+				"type": "object",
+				"properties": {
+					"style": {
+						"type": "string"
+					},
+					"speaker": {
+						"type": "string"
+					}
+				}
+			},
+			"multiSpeakerVoiceConfig": {
+				"type": "object",
+				"title": "Multi-speaker voices",
+				"properties": {
+					"speakerVoiceConfigs": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					}
+				}
+			}
+		}
+	},
+	"location": "remote"
+}

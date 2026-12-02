@@ -9,8 +9,8 @@
 		"dev": "npm run build && vite --config example/vite.config.mjs"
 	},
 	"devDependencies": {
-		"@tailwindcss/cli": "^4.3.3",
-		"@vitejs/plugin-react": "^6.1.2",
+		"@tailwindcss/cli": "^4.3.4",
+		"@vitejs/plugin-react": "^6.3.0",
 		"clsx": "^2.1.1",
 		"esbuild": "^0.28.2",
 		"radix-ui": "^1.8.1",

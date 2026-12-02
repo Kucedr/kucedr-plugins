@@ -10,7 +10,7 @@ const REPO = process.env.GITHUB_REPOSITORY ?? 'Kucedr/kucedr-plugins';
 const [owner, name] = REPO.split('/');
 const PAGES = `https://${owner.toLowerCase()}.github.io/${name}`;
 const BASE_KEYS = new Set([
-    'schemaVersion', 'id', 'title', 'version', 'description', 'categories', 'author', 'minAppVersion', 'icon', 'iconDark',
+    'schemaVersion', 'id', 'title', 'version', 'description', 'categories', 'author', 'website', 'minAppVersion', 'icon', 'iconDark',
 ]);
 
 const visible = (dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => !n.startsWith('.')) : []);
@@ -51,6 +51,7 @@ const plugins = visible('plugins')
             title: m.title,
             description: m.description,
             author: m.author,
+            website: m.website,
             categories: m.categories,
             icon,
             iconDark,

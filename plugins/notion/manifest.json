@@ -8,8 +8,12 @@
 		"MCP"
 	],
 	"author": "Harald Bregu",
+	"website": "https://www.notion.com",
 	"icon": "notion.svg",
-	"authentication": "oauth2",
-	"icon_dark_url": "/assets/notion.svg",
-	"icon_light_url": "/assets/notion.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {}
+		}
+	}
 }

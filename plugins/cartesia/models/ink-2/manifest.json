@@ -1,0 +1,18 @@
+{
+	"id": "ink-2",
+	"name": "Ink 2",
+	"type": "speech-to-text-model",
+	"authentication": "api-key",
+	"url": "https://api.cartesia.ai",
+	"metadata": {
+		"documentationUrl": "https://docs.cartesia.ai/api-reference/stt/websocket",
+		"documentationStatus": "verified",
+		"inputs": {}
+	},
+	"location": "remote",
+	"apiTypes": [
+		"stream"
+	],
+	"realtime": true,
+	"sampleRate": 16000
+}

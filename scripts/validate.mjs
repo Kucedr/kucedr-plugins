@@ -26,6 +26,7 @@ const Manifest = z
         description: text,
         categories: z.array(text).optional(),
         author: text,
+        website: z.string().url().startsWith('https://').optional(),
         minAppVersion: z.string().regex(SEMVER, 'must be semver').optional(),
         icon: z.string().regex(ICON, 'must be a png, svg, jpg or webp file name').optional(),
         iconDark: z.string().regex(ICON, 'must be a png, svg, jpg or webp file name').optional(),
@@ -75,8 +76,8 @@ const McpServer = z
     .passthrough()
     .refine((m) => !m.url !== !m.command, 'needs exactly one of url (remote) or command (local)');
 
-// models/manifest.json: every model the provider offers.
-const Models = z.array(z.object({ id: text, name: text }).passthrough()).nonempty();
+// models/<id>/manifest.json: one model the provider offers.
+const Model = z.object({ id: text, name: text }).passthrough();
 
 const zodErrors =(prefix, error) =>
     error.issues.map((i) => `${prefix}${i.path.length ? i.path.join('.') + ' ' : ''}${i.message}`);
@@ -211,43 +212,36 @@ function checkPlugin(id) {
             return false;
         });
     const apps = folders('apps');
-    const mcpDirs = folders('mcp');
+    const mcpDirs = folders('mcp', ['README.md']);
     const skills = folders('skills');
     const scripts = folders('scripts');
+    const models = folders('models', ['README.md']);
 
-    for (const id of mcpDirs) {
-        const p = `mcp/${id}/manifest.json`;
-        const file = join(dir, p);
-        if (!existsSync(file)) {
-            errors.push(`${p} is missing`);
-            continue;
-        }
-        let m;
-        try {
-            m = readJson(file);
-        } catch {
-            errors.push(`${p} is not valid JSON`);
-            continue;
-        }
-        const r = McpServer.safeParse(m);
-        if (!r.success) errors.push(...zodErrors(`${p}: `, r.error));
-        else if (m.id !== id) errors.push(`${p}: id "${m.id}" must equal the folder name "${id}"`);
-    }
-
-    const hasModels = existsSync(join(dir, 'models'));
-    if (hasModels) {
-        const p = 'models/manifest.json';
-        const file = join(dir, p);
-        if (!existsSync(file)) errors.push(`${p} is missing`);
-        else {
+    // mcp/<id>/manifest.json and models/<id>/manifest.json: one entry per folder, named after its id.
+    // Model ids may be namespaced (openrouter/auto); the folder takes the last segment.
+    const checkEntries = (kind, ids, schema, folderOf = (id) => id) => {
+        for (const id of ids) {
+            const p = `${kind}/${id}/manifest.json`;
+            const file = join(dir, p);
+            if (!existsSync(file)) {
+                errors.push(`${p} is missing`);
+                continue;
+            }
+            let m;
             try {
-                const r = Models.safeParse(readJson(file));
-                if (!r.success) errors.push(...zodErrors(`${p}: `, r.error));
+                m = readJson(file);
             } catch {
                 errors.push(`${p} is not valid JSON`);
+                continue;
             }
+            const r = schema.safeParse(m);
+            if (!r.success) errors.push(...zodErrors(`${p}: `, r.error));
+            else if (folderOf(m.id) !== id) errors.push(`${p}: id "${m.id}" must match the folder name "${id}"`);
         }
-    }
+    };
+    checkEntries('mcp', mcpDirs, McpServer);
+    checkEntries('models', models, Model, (id) => id.split('/').pop());
+    const hasModels = models.length > 0;
 
     for (const a of apps) checkApp(join(dir, 'apps', a), a, errors);
     for (const s of skills) checkSkill(join(dir, 'skills', s), s, errors);

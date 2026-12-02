@@ -1,0 +1,46 @@
+{
+	"id": "flux-3-image",
+	"name": "FLUX 3 Image",
+	"type": "text-to-image-model",
+	"authentication": "api-key",
+	"url": "https://api.bfl.ai/v1",
+	"metadata": {
+		"documentationUrl": "https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3",
+		"documentationStatus": "verified",
+		"inputs": {
+			"images": {
+				"type": "array",
+				"items": {
+					"type": "string"
+				},
+				"maxItems": 10
+			},
+			"aspect_ratio": {
+				"type": "string",
+				"default": "auto"
+			},
+			"resolution": {
+				"type": "string",
+				"enum": [
+					"768sq",
+					"1k",
+					"1.5k",
+					"2k",
+					"4k"
+				],
+				"default": "1k"
+			},
+			"grounding": {
+				"type": "boolean",
+				"default": true
+			},
+			"safety_tolerance": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 4,
+				"default": 2
+			}
+		}
+	},
+	"location": "remote"
+}

@@ -14,10 +14,17 @@
 		"EMBEDDING"
 	],
 	"author": "Harald Bregu",
+	"website": "https://qwen.ai",
 	"icon": "qwen-light.svg",
 	"iconDark": "qwen-dark.svg",
-	"authentication": "api-key",
 	"apiKeyUrl": "https://modelstudio.console.alibabacloud.com",
-	"icon_dark_url": "/assets/qwen-dark.svg",
-	"icon_light_url": "/assets/qwen-light.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"apiKey": { "type": "string", "title": "API key", "format": "password" }
+			},
+			"required": ["apiKey"]
+		}
+	}
 }

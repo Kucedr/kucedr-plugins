@@ -1,0 +1,47 @@
+{
+	"id": "flux-3-video",
+	"name": "FLUX 3 Video",
+	"type": "text-to-video-model",
+	"authentication": "api-key",
+	"url": "https://api.bfl.ai/v1",
+	"metadata": {
+		"documentationUrl": "https://docs.bfl.ai/api-reference/utility/generate-a-video-with-flux-3",
+		"documentationStatus": "verified",
+		"inputs": {
+			"aspect_ratio": {
+				"type": "string",
+				"default": "auto"
+			},
+			"duration": {
+				"type": "integer",
+				"minimum": 5,
+				"maximum": 20
+			},
+			"resolution": {
+				"type": "string",
+				"enum": [
+					"hd",
+					"fhd",
+					"qhd",
+					"uhd"
+				],
+				"default": "hd"
+			},
+			"generate_audio": {
+				"type": "boolean",
+				"default": true
+			},
+			"draft": {
+				"type": "boolean",
+				"default": false
+			},
+			"safety_tolerance": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 4,
+				"default": 2
+			}
+		}
+	},
+	"location": "remote"
+}
