@@ -30,6 +30,8 @@ const Manifest = z
         minAppVersion: z.string().regex(SEMVER, 'must be semver').optional(),
         icon: z.string().regex(ICON, 'must be a png, svg, jpg or webp file name').optional(),
         iconDark: z.string().regex(ICON, 'must be a png, svg, jpg or webp file name').optional(),
+        iconFullBleed: z.boolean().optional(),
+        order: z.number().int().nonnegative().optional(),
         ...Object.fromEntries(PROVIDER_KEYS.map((k) => [k, z.any()])),
     })
     .strict();
@@ -43,25 +45,34 @@ const Skill = z.object({
     'allowed-tools': text.optional(),
 });
 
+// Mirrors PLUGIN_SCRIPT_TYPES in the app; hook scripts are never loaded by the agent, so they need no instructions.
+const SCRIPT_TYPES = ['UI', 'STORAGE', 'VECTOR', 'PRE_TOOL_USE', 'POST_TOOL_USE', 'PRE_MODEL_TURN', 'POST_MODEL_TURN'];
+const HOOK_TYPES = SCRIPT_TYPES.slice(3);
+const relPath = z
+    .string()
+    .refine((s) => !s.startsWith('/') && !s.includes('\\') && s.split('/').every((p) => p !== '' && p !== '.' && p !== '..'), 'must be a relative path');
+
 const Script = z
     .object({
         title: text,
         description: text.pipe(z.string().max(1024)),
         author: text.optional(),
+        type: z.enum(SCRIPT_TYPES).default('UI'),
         metadata: z
             .object({
                 version: text,
                 category: text,
-                entry: z
-                    .string()
-                    .refine((s) => !s.startsWith('/') && !s.includes('\\') && s.split('/').every((p) => p !== '' && p !== '.' && p !== '..'), 'must be a relative path'),
+                entry: relPath,
+                instructions: relPath.refine((s) => s.endsWith('.md'), 'must be a markdown file').optional(),
             })
             .strict(),
-        inputSchema: z.object({ type: z.literal('object') }).passthrough(),
+        inputSchema: z.object({ type: z.literal('object') }).passthrough().optional(),
+        settings: z.object({ inputSchema: z.object({ type: z.literal('object') }).passthrough() }).strict().optional(),
         fence: z.string().regex(ID, 'must be kebab-case').optional(),
         height: z.number().int().min(80).max(2000).optional(),
     })
-    .strict();
+    .strict()
+    .refine((t) => HOOK_TYPES.includes(t.type) || t.metadata.instructions !== undefined, 'metadata.instructions is required');
 
 // mcp/<id>/manifest.json. Remote servers have a url; local ones a command run from their folder.
 const McpServer = z
@@ -95,8 +106,8 @@ function walk(dir, errors, rel = '') {
         if (stat.isSymbolicLink()) {
             errors.push(`${relPath} is a symlink`);
         } else if (stat.isDirectory()) {
-            if (name === 'node_modules') errors.push(`${relPath}/ must not be committed; bundle the server instead`);
-            else walk(path, errors, relPath + '/');
+            // ponytail: node_modules is gitignored and npm nests workspace installs there; the release tarball excludes it.
+            if (name !== 'node_modules') walk(path, errors, relPath + '/');
         } else if (name === 'package.json') {
             try {
                 const scripts = readJson(path).scripts ?? {};
@@ -175,7 +186,10 @@ function checkScript(dir, scriptId, errors) {
     }
     const r = Script.safeParse(t);
     if (!r.success) return errors.push(...zodErrors(`${p}manifest.json: `, r.error));
-    if (!existsSync(join(dir, t.metadata.entry))) errors.push(`${p}${t.metadata.entry} (metadata.entry) does not exist`);
+    for (const key of ['entry', 'instructions']) {
+        const f = t.metadata[key];
+        if (f && !existsSync(join(dir, f))) errors.push(`${p}${f} (metadata.${key}) does not exist`);
+    }
 }
 
 function checkPlugin(id) {

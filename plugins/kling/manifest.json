@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "kling",
 	"title": "Kuaishou / Kling AI",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Kling video, image, and audio generation.",
 	"categories": [
 		"IMAGE",

@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "tavily",
 	"title": "Tavily",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Tavily web search built for AI agents.",
 	"categories": [
 		"SEARCH"

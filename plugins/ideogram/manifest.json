@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "ideogram",
 	"title": "Ideogram",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Image generation with accurate text rendering.",
 	"categories": [
 		"IMAGE"

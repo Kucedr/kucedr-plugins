@@ -44,7 +44,7 @@ jobs:
                           continue
                       fi
                       tgz="dist/$id-$version.tgz"
-                      tar -czf "$tgz" --exclude='.*' -C plugins "$id"
+                      tar -czf "$tgz" --exclude='.*' --exclude=node_modules -C plugins "$id"
                       gh release create "$tag" "$tgz" \
                           --title "$(node -p "require('./plugins/$id/manifest.json').title") $version" \
                           --notes "$(node -p "require('./plugins/$id/manifest.json').description")"

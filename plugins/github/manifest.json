@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "github",
 	"title": "GitHub",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "GitHub MCP server for repositories, issues, and pull requests.",
 	"categories": [
 		"MCP"

@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "cartesia",
 	"title": "Cartesia",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Low-latency speech-to-text and text-to-speech voices.",
 	"categories": [
 		"TTS",
