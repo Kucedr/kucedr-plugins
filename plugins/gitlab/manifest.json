@@ -8,8 +8,12 @@
 		"MCP"
 	],
 	"author": "Harald Bregu",
+	"website": "https://about.gitlab.com",
 	"icon": "gitlab.svg",
-	"authentication": "oauth2",
-	"icon_dark_url": "/assets/gitlab.svg",
-	"icon_light_url": "/assets/gitlab.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {}
+		}
+	}
 }

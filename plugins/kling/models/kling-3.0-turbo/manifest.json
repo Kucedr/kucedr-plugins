@@ -1,0 +1,45 @@
+{
+	"id": "kling-3.0-turbo",
+	"name": "Kling 3.0 Turbo",
+	"type": "text-to-video-model",
+	"authentication": "api-key",
+	"url": "https://api-singapore.klingai.com",
+	"metadata": {
+		"documentationUrl": "https://kling.ai/document-api/api/video/3-0-turbo/text-to-video",
+		"documentationStatus": "verified",
+		"inputs": {
+			"settings": {
+				"type": "object",
+				"properties": {
+					"resolution": {
+						"type": "string",
+						"enum": [
+							"720p",
+							"1080p"
+						],
+						"default": "720p"
+					},
+					"aspect_ratio": {
+						"type": "string",
+						"enum": [
+							"16:9",
+							"9:16",
+							"1:1"
+						],
+						"default": "16:9"
+					},
+					"duration": {
+						"type": "integer",
+						"minimum": 3,
+						"maximum": 15,
+						"default": 5
+					}
+				}
+			},
+			"options": {
+				"type": "object"
+			}
+		}
+	},
+	"location": "remote"
+}

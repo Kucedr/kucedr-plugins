@@ -11,10 +11,17 @@
 		"STT"
 	],
 	"author": "Harald Bregu",
+	"website": "https://z.ai",
 	"icon": "zai-light.svg",
 	"iconDark": "zai-dark.svg",
-	"authentication": "api-key",
 	"apiKeyUrl": "https://z.ai/manage-apikey/apikey-list",
-	"icon_dark_url": "/assets/zai-dark.svg",
-	"icon_light_url": "/assets/zai-light.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"apiKey": { "type": "string", "title": "API key", "format": "password" }
+			},
+			"required": ["apiKey"]
+		}
+	}
 }

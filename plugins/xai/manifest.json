@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "xai",
 	"title": "xAI",
-	"version": "1.1.0",
+	"version": "1.2.2",
 	"description": "Grok models for chat, images, video, and voice.",
 	"categories": [
 		"LLM",
@@ -13,6 +13,7 @@
 		"REALTIME"
 	],
 	"author": "Harald Bregu",
+	"website": "https://x.ai",
 	"icon": "xai-light.svg",
 	"iconDark": "xai-dark.svg",
 	"authentication": "api-key",

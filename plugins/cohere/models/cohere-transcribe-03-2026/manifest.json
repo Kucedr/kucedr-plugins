@@ -1,0 +1,26 @@
+{
+	"id": "cohere-transcribe-03-2026",
+	"name": "Cohere Transcribe",
+	"type": "speech-to-text-model",
+	"authentication": "api-key",
+	"url": "https://api.cohere.com/v2",
+	"metadata": {
+		"documentationUrl": "https://docs.cohere.com/v2/reference/create-audio-transcription",
+		"documentationStatus": "verified",
+		"inputs": {
+			"language": {
+				"type": "string",
+				"required": true
+			},
+			"temperature": {
+				"type": "number",
+				"minimum": 0,
+				"maximum": 1
+			}
+		}
+	},
+	"location": "remote",
+	"apiTypes": [
+		"batch"
+	]
+}

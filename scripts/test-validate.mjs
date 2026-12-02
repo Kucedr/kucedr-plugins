@@ -29,9 +29,11 @@ const cases = {
         },
         null,
     ],
-    'models manifest': [(p) => (mkdirSync(join(p, 'models')), writeFileSync(join(p, 'models/manifest.json'), '[{"id":"m","name":"M"}]')), null],
-    'models manifest missing': [(p) => mkdirSync(join(p, 'models')), /models\/manifest\.json is missing/],
-    'models without name': [(p) => (mkdirSync(join(p, 'models')), writeFileSync(join(p, 'models/manifest.json'), '[{"id":"m"}]')), /models\/manifest\.json: 0\.name/],
+    'model manifest': [(p) => (mkdirSync(join(p, 'models/m'), { recursive: true }), writeFileSync(join(p, 'models/m/manifest.json'), '{"id":"m","name":"M"}')), null],
+    'model manifest missing': [(p) => mkdirSync(join(p, 'models/m'), { recursive: true }), /models\/m\/manifest\.json is missing/],
+    'model without name': [(p) => (mkdirSync(join(p, 'models/m'), { recursive: true }), writeFileSync(join(p, 'models/m/manifest.json'), '{"id":"m"}')), /models\/m\/manifest\.json: name/],
+    'model id ≠ folder': [(p) => (mkdirSync(join(p, 'models/m'), { recursive: true }), writeFileSync(join(p, 'models/m/manifest.json'), '{"id":"x","name":"M"}')), /id "x" must match the folder name "m"/],
+    'namespaced model id': [(p) => (mkdirSync(join(p, 'models/m'), { recursive: true }), writeFileSync(join(p, 'models/m/manifest.json'), '{"id":"org/m","name":"M"}')), null],
     'mcp manifest missing': [(p) => mkdirSync(join(p, 'mcp/echo'), { recursive: true }), /mcp\/echo\/manifest\.json is missing/],
     'mcp neither url nor command': [
         (p) => {

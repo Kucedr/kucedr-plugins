@@ -1,0 +1,33 @@
+{
+	"id": "glm-image",
+	"name": "GLM Image",
+	"authentication": "api-key",
+	"type": "text-to-image-model",
+	"url": "https://api.z.ai/api/paas/v4",
+	"metadata": {
+		"documentationUrl": "https://docs.z.ai/api-reference/image/generate-image",
+		"documentationStatus": "verified",
+		"inputs": {
+			"quality": {
+				"type": "string",
+				"enum": [
+					"hd",
+					"standard"
+				]
+			},
+			"size": {
+				"type": "string",
+				"enum": [
+					"1280x1280",
+					"1568x1056",
+					"1056x1568",
+					"1472x1088",
+					"1088x1472",
+					"1728x960",
+					"960x1728"
+				]
+			}
+		}
+	},
+	"location": "remote"
+}

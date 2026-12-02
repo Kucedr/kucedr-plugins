@@ -1,0 +1,26 @@
+{
+	"id": "gemini-3.1-flash-image-preview",
+	"name": "Gemini 3.1 Flash Image Preview",
+	"type": "text-to-image-model",
+	"authentication": "api-key",
+	"url": "https://generativelanguage.googleapis.com/v1beta/openai",
+	"metadata": {
+		"documentationUrl": "https://ai.google.dev/gemini-api/docs",
+		"documentationStatus": "verified",
+		"inputs": {
+			"aspectRatio": {
+				"type": "string",
+				"default": "1:1"
+			},
+			"imageSize": {
+				"type": "string",
+				"default": "1K",
+				"enum": [
+					"512",
+					"1K"
+				]
+			}
+		}
+	},
+	"location": "remote"
+}

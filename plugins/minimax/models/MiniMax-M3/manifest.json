@@ -1,0 +1,73 @@
+{
+	"id": "MiniMax-M3",
+	"name": "MiniMax M3",
+	"type": "large-language-model",
+	"authentication": "api-key",
+	"url": "https://api.minimax.io/v1",
+	"metadata": {
+		"promptAttachments": [
+			{
+				"kind": "image",
+				"mimeTypes": [
+					"image/jpeg",
+					"image/png",
+					"image/gif",
+					"image/webp"
+				],
+				"extensions": [
+					".jpg",
+					".jpeg",
+					".png",
+					".gif",
+					".webp"
+				]
+			}
+		],
+		"documentationUrl": "https://platform.minimax.io/docs/api-reference/text-openai-api",
+		"documentationStatus": "verified",
+		"inputs": {
+			"thinking": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"adaptive",
+							"disabled"
+						]
+					}
+				}
+			},
+			"max_completion_tokens": {
+				"type": "integer"
+			},
+			"temperature": {
+				"type": "number",
+				"minimum": 0,
+				"maximum": 2,
+				"default": 1
+			},
+			"top_p": {
+				"type": "number",
+				"minimum": 0,
+				"maximum": 1,
+				"default": 0.95
+			},
+			"reasoning_split": {
+				"type": "boolean"
+			},
+			"service_tier": {
+				"type": "string",
+				"enum": [
+					"standard",
+					"priority"
+				],
+				"default": "standard"
+			}
+		},
+		"contextWindow": 1000000,
+		"contextWindowDocumentationUrl": "https://platform.minimax.io/docs/api-reference/text-openai-api",
+		"maxInputTokens": 1000000
+	},
+	"location": "remote"
+}

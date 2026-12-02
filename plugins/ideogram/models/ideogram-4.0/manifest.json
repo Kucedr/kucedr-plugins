@@ -1,0 +1,26 @@
+{
+	"id": "ideogram-4.0",
+	"name": "Ideogram 4.0",
+	"type": "text-to-image-model",
+	"authentication": "api-key",
+	"url": "https://api.ideogram.ai",
+	"metadata": {
+		"documentationUrl": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
+		"documentationStatus": "verified",
+		"inputs": {
+			"rendering_speed": {
+				"type": "string",
+				"enum": [
+					"TURBO",
+					"DEFAULT",
+					"QUALITY"
+				],
+				"default": "DEFAULT"
+			},
+			"resolution": {
+				"type": "string"
+			}
+		}
+	},
+	"location": "remote"
+}

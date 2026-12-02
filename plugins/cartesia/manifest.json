@@ -9,10 +9,17 @@
 		"STT"
 	],
 	"author": "Harald Bregu",
+	"website": "https://cartesia.ai",
 	"icon": "cartesia-light.svg",
 	"iconDark": "cartesia-dark.svg",
-	"authentication": "api-key",
 	"apiKeyUrl": "https://play.cartesia.ai/keys",
-	"icon_dark_url": "/assets/cartesia-dark.svg",
-	"icon_light_url": "/assets/cartesia-light.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"apiKey": { "type": "string", "title": "API key", "format": "password" }
+			},
+			"required": ["apiKey"]
+		}
+	}
 }

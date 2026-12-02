@@ -1,236 +1,194 @@
 ---
 name: mcp-builder
-description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
-license: Complete terms in LICENSE.txt
+description: Build a local MCP (Model Context Protocol) server that runs over stdio and register it in Kucedr so its tools become available to the agent. Use when the user wants to give the agent a new tool backed by their own code, wrap a local program, file format or private API as MCP tools, add an existing stdio MCP server to Kucedr, or debug a local server that is not listed, will not start or shows no tools.
+license: MIT
 ---
 
-# MCP Server Development Guide
+# MCP builder
 
-## Overview
+You scaffold a small stdio MCP server in the user's Kucedr data folder, test it from the shell, and hand it to the user to switch on. Kucedr starts the server as a child process and talks to it over stdin and stdout.
 
-Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.
+## How Kucedr finds local servers
 
----
+- User servers live in `~/.kucedr/mcp/servers/`. Each child folder with an `mcp.json` is one server. The folder name is the server id unless `mcp.json` sets `id`.
+- A file `~/.kucedr/mcp/servers/servers.json` can declare several servers in one object keyed by id. Only entries in that file may use `"type": "http"` with a `url`.
+- Ids are lowercase letters, digits and single hyphens. Two servers with the same id in that folder is an error shown in Settings. A server the user added through Settings with the same id wins, and the folder is ignored.
+- A folder that has `manifest.json` but no `mcp.json` is skipped. Do not put a `manifest.json` in a local server folder.
+- A new local server is listed but **off**. Writing `"enabled": true` in `mcp.json` does not start it: the user must turn it on in Settings → MCP servers. Never edit `~/.kucedr/mcp/settings.json` or `tools.json`; the app owns them.
+- The agent sees each tool as `mcp__<server-id>__<tool-name>`. Names longer than 64 characters are shortened with a hash, so keep ids and tool names short.
 
-# Process
+## Step 1: Agree on the tools
 
-## 🚀 High-Level Workflow
+Ask the user (with `ask` when available) until you can list, for each tool:
 
-Creating a high-quality MCP server involves four main phases:
+- a name in `snake_case` and one sentence on what it does;
+- its inputs with types, and which are required;
+- what it returns;
+- whether it only reads, or changes something (files, a remote service).
 
-### Phase 1: Deep Research and Planning
+Prefer a few task-shaped tools ("search_invoices") over many thin wrappers. If the user needs secrets such as an API key, note the variable names now; step 5 covers where they go.
 
-#### 1.1 Understand Modern MCP Design
+## Step 2: Check the runtime
 
-**API Coverage vs. Workflow Tools:**
-Balance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.
+The template below needs Node.js 18 or newer and no packages.
 
-**Tool Naming and Discoverability:**
-Clear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., `github_create_issue`, `github_list_repos`) and action-oriented naming.
-
-**Context Management:**
-Agents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.
-
-**Actionable Error Messages:**
-Error messages should guide agents toward solutions with specific suggestions and next steps.
-
-#### 1.2 Study MCP Protocol Documentation
-
-**Navigate the MCP specification:**
-
-Start with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`
-
-Then fetch specific pages with `.md` suffix for markdown format (e.g., `https://modelcontextprotocol.io/specification/draft.md`).
-
-Key pages to review:
-- Specification overview and architecture
-- Transport mechanisms (streamable HTTP, stdio)
-- Tool, resource, and prompt definitions
-
-#### 1.3 Study Framework Documentation
-
-**Recommended stack:**
-- **Language**: TypeScript (high-quality SDK support and good compatibility in many execution environments e.g. MCPB. Plus AI models are good at generating TypeScript code, benefiting from its broad usage, static typing and good linting tools)
-- **Transport**: Streamable HTTP for remote servers, using stateless JSON (simpler to scale and maintain, as opposed to stateful sessions and streaming responses). stdio for local servers.
-
-**Load framework documentation:**
-
-- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
-
-**For TypeScript (recommended):**
-- **TypeScript SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
-- [⚡ TypeScript Guide](./reference/node_mcp_server.md) - TypeScript patterns and examples
-
-**For Python:**
-- **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
-
-#### 1.4 Plan Your Implementation
-
-**Understand the API:**
-Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Use web search and WebFetch as needed.
-
-**Tool Selection:**
-Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.
-
----
-
-### Phase 2: Implementation
-
-#### 2.1 Set Up Project Structure
-
-See language-specific guides for project setup:
-- [⚡ TypeScript Guide](./reference/node_mcp_server.md) - Project structure, package.json, tsconfig.json
-- [🐍 Python Guide](./reference/python_mcp_server.md) - Module organization, dependencies
-
-#### 2.2 Implement Core Infrastructure
-
-Create shared utilities:
-- API client with authentication
-- Error handling helpers
-- Response formatting (JSON/Markdown)
-- Pagination support
-
-#### 2.3 Implement Tools
-
-For each tool:
-
-**Input Schema:**
-- Use Zod (TypeScript) or Pydantic (Python)
-- Include constraints and clear descriptions
-- Add examples in field descriptions
-
-**Output Schema:**
-- Define `outputSchema` where possible for structured data
-- Use `structuredContent` in tool responses (TypeScript SDK feature)
-- Helps clients understand and process tool outputs
-
-**Tool Description:**
-- Concise summary of functionality
-- Parameter descriptions
-- Return type schema
-
-**Implementation:**
-- Async/await for I/O operations
-- Proper error handling with actionable messages
-- Support pagination where applicable
-- Return both text content and structured data when using modern SDKs
-
-**Annotations:**
-- `readOnlyHint`: true/false
-- `destructiveHint`: true/false
-- `idempotentHint`: true/false
-- `openWorldHint`: true/false
-
----
-
-### Phase 3: Review and Test
-
-#### 3.1 Code Quality
-
-Review for:
-- No duplicated code (DRY principle)
-- Consistent error handling
-- Full type coverage
-- Clear tool descriptions
-
-#### 3.2 Build and Test
-
-**TypeScript:**
-- Run `npm run build` to verify compilation
-- Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
-
-**Python:**
-- Verify syntax: `python -m py_compile your_server.py`
-- Test with MCP Inspector
-
-See language-specific guides for detailed testing approaches and quality checklists.
-
----
-
-### Phase 4: Create Evaluations
-
-After implementing your MCP server, create comprehensive evaluations to test its effectiveness.
-
-**Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
-
-#### 4.1 Understand Evaluation Purpose
-
-Use evaluations to test whether LLMs can effectively use your MCP server to answer realistic, complex questions.
-
-#### 4.2 Create 10 Evaluation Questions
-
-To create effective evaluations, follow the process outlined in the evaluation guide:
-
-1. **Tool Inspection**: List available tools and understand their capabilities
-2. **Content Exploration**: Use READ-ONLY operations to explore available data
-3. **Question Generation**: Create 10 complex, realistic questions
-4. **Answer Verification**: Solve each question yourself to verify answers
-
-#### 4.3 Evaluation Requirements
-
-Ensure each question is:
-- **Independent**: Not dependent on other questions
-- **Read-only**: Only non-destructive operations required
-- **Complex**: Requiring multiple tool calls and deep exploration
-- **Realistic**: Based on real use cases humans would care about
-- **Verifiable**: Single, clear answer that can be verified by string comparison
-- **Stable**: Answer won't change over time
-
-#### 4.4 Output Format
-
-Create an XML file with this structure:
-
-```xml
-<evaluation>
-  <qa_pair>
-    <question>Find discussions about AI model launches with animal codenames. One model needed a specific safety designation that uses the format ASL-X. What number X was being determined for the model named after a spotted wild cat?</question>
-    <answer>3</answer>
-  </qa_pair>
-<!-- More qa_pairs... -->
-</evaluation>
+```bash
+command -v node && node --version
 ```
 
----
+If Node is missing, stop and tell the user to install it; do not install it yourself. If the user prefers another language, check that interpreter the same way and port the template: the protocol in step 4 is all the server has to speak.
 
-# Reference Files
+Record the absolute path that `command -v node` prints. Use it as `command` in step 5. Kucedr starts servers with the app's own environment, which may not include the shell `PATH`, so a bare `node` can fail to start.
 
-## 📚 Documentation Library
+## Step 3: Create the folder
 
-Load these resources as needed during development:
+Pick the id, then make sure it is free:
 
-### Core MCP Documentation (Load First)
-- **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
-- [📋 MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:
-  - Server and tool naming conventions
-  - Response format guidelines (JSON vs Markdown)
-  - Pagination best practices
-  - Transport selection (streamable HTTP vs stdio)
-  - Security and error handling standards
+```bash
+ls ~/.kucedr/mcp/servers 2>/dev/null
+```
 
-### SDK Documentation (Load During Phase 1/2)
-- **Python SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- **TypeScript SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
+Create `~/.kucedr/mcp/servers/<id>/` by writing the two files below with `write`. If the folder exists, read it and ask before changing anything.
 
-### Language-Specific Implementation Guides (Load During Phase 2)
-- [🐍 Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
-  - Server initialization patterns
-  - Pydantic model examples
-  - Tool registration with `@mcp.tool`
-  - Complete working examples
-  - Quality checklist
+## Step 4: Write server.mjs
 
-- [⚡ TypeScript Implementation Guide](./reference/node_mcp_server.md) - Complete TypeScript guide with:
-  - Project structure
-  - Zod schema patterns
-  - Tool registration with `server.registerTool`
-  - Complete working examples
-  - Quality checklist
+Replace the example tool with the agreed ones. Keep the rest unchanged.
 
-### Evaluation Guide (Load During Phase 4)
-- [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
-  - Question creation guidelines
-  - Answer verification strategies
-  - XML format specifications
-  - Example questions and answers
-  - Running an evaluation with the provided scripts
+```js
+import { createInterface } from 'node:readline';
+
+const tools = [
+	{
+		name: 'add',
+		description: 'Add two numbers and return the sum.',
+		inputSchema: {
+			type: 'object',
+			properties: { a: { type: 'number' }, b: { type: 'number' } },
+			required: ['a', 'b'],
+		},
+		annotations: { readOnlyHint: true },
+		run: async ({ a, b }) => String(a + b),
+	},
+];
+
+const send = (message) => process.stdout.write(`${JSON.stringify(message)}\n`);
+
+async function handle({ method, params }) {
+	if (method === 'initialize') {
+		return {
+			protocolVersion: params.protocolVersion,
+			capabilities: { tools: {} },
+			serverInfo: { name: '<id>', version: '1.0.0' },
+		};
+	}
+	if (method === 'ping') return {};
+	if (method === 'tools/list') return { tools: tools.map(({ run, ...tool }) => tool) };
+	if (method === 'tools/call') {
+		const tool = tools.find((entry) => entry.name === params.name);
+		if (!tool) throw { code: -32602, message: `Unknown tool: ${params.name}` };
+		try {
+			const text = await tool.run(params.arguments ?? {});
+			return { content: [{ type: 'text', text }] };
+		} catch (error) {
+			return { content: [{ type: 'text', text: String(error?.message ?? error) }], isError: true };
+		}
+	}
+	throw { code: -32601, message: `Method not found: ${method}` };
+}
+
+createInterface({ input: process.stdin }).on('line', async (line) => {
+	if (!line.trim()) return;
+	const request = JSON.parse(line);
+	if (request.id === undefined) return;
+	try {
+		send({ jsonrpc: '2.0', id: request.id, result: await handle(request) });
+	} catch (error) {
+		send({
+			jsonrpc: '2.0',
+			id: request.id,
+			error: { code: error?.code ?? -32603, message: String(error?.message ?? error) },
+		});
+	}
+});
+```
+
+Rules for tool code:
+
+- stdout carries protocol messages only: one JSON object per line. Never `console.log`; write diagnostics with `console.error`.
+- `run` returns a string. Return JSON as `JSON.stringify(value)`. Keep results short; cap lists and say when you truncated.
+- Validate inputs inside `run` and throw an `Error` with a message that tells the caller how to fix the call. It is returned as a tool error, not a crash.
+- Set `annotations: { readOnlyHint: true }` only on tools that change nothing. Kucedr runs those without asking; every other tool asks the user first.
+- Read secrets from `process.env`. Never hard-code them.
+- Take file paths from the tool input as absolute paths. Kucedr starts the process with the server folder as its working directory, so only files shipped beside `server.mjs` may be opened by relative path.
+
+## Step 5: Write mcp.json
+
+```json
+{
+	"name": "<Display name>",
+	"command": "<absolute path to node>",
+	"args": ["server.mjs"]
+}
+```
+
+Fields Kucedr accepts:
+
+| Field | Rule |
+|---|---|
+| `command` | Required non-empty string. |
+| `args` | Array of strings. |
+| `cwd` | String, resolved against the server folder. Defaults to the server folder, so `server.mjs` above resolves correctly. |
+| `env` | Object of string values. Read the note on secrets below before using it. |
+| `name` | Display name in Settings. |
+| `id` | Overrides the folder name. Leave it out. |
+| `type` | Only `"stdio"`, the default. Leave it out. |
+| `require_approval` | `"always"` asks before every tool; `"never"` asks for none. Leave it out to ask only for tools without `readOnlyHint`. Do not set `"never"` unless the user asks for it. |
+| `defer_loading` | Boolean. |
+| `enabled` | Boolean. Has no effect until the user turns the server on. |
+
+On Windows, write the command path with forward slashes or doubled backslashes so the JSON stays valid.
+
+Secrets: do not write API keys into `mcp.json`; the file is plain text. Leave `env` out, and tell the user to open the server in Settings → MCP servers and add the environment variables there. Kucedr then stores them encrypted and passes them to the process. Have each tool fail with a clear message, for example `Set EXAMPLE_API_KEY in Settings → MCP servers → <name>`, when a variable is missing.
+
+## Step 6: Test from the shell
+
+Run the server by hand and feed it the handshake, a tool listing and one call per tool:
+
+```bash
+cd ~/.kucedr/mcp/servers/<id> && printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"0"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+  '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"add","arguments":{"a":2,"b":3}}}' \
+  | node server.mjs
+```
+
+Expect exactly three lines of JSON: the `initialize` result, the tool list, and a `content` result without `isError`. Also send one call with bad arguments and confirm it returns `isError: true` with a useful message. Fix and rerun until all of this holds. Check that `mcp.json` parses:
+
+```bash
+node -e "JSON.parse(require('fs').readFileSync('mcp.json','utf8'))" && echo ok
+```
+
+Use the `bash` tool for these. If a tool changes real data, test it against a throwaway target or ask the user first.
+
+## Step 7: Hand over
+
+You cannot switch the server on. Tell the user to:
+
+1. Open Settings → MCP servers. The server is listed among the local servers; a problem with `mcp.json` shows as a red notice there with the reason.
+2. Turn it on, open it, and press **Test**. It lists the tools the server reported.
+3. Set per-tool permissions on that page if they want something other than the defaults.
+4. Ask for the tools in a chat. If they do not appear, start a new chat.
+
+Also tell them the folder path, the tools you built, and any environment variables they must enter.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Not listed | Folder is directly under `~/.kucedr/mcp/servers/` and contains `mcp.json`, not `manifest.json`. |
+| "mcp.json is not valid JSON" | Trailing commas, comments, single backslashes in Windows paths. |
+| "Server ID must use lowercase letters, numbers, and single hyphens" | Rename the folder. |
+| "Local server at ... is ignored" | A server with the same id was added through Settings. Pick another id or have the user remove that one. |
+| Test fails or times out (15 seconds) | `command` is not an absolute path, the script prints non-JSON to stdout, or it exits on start. Rerun step 6. |
+| Tools listed but calls fail | Missing environment variable, or `run` did not return a string. |

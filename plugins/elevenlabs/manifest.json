@@ -2,18 +2,26 @@
 	"schemaVersion": 5,
 	"id": "elevenlabs",
 	"title": "ElevenLabs",
-	"version": "1.1.0",
-	"description": "Lifelike voices, transcription, and sound effects.",
+	"version": "1.2.1",
+	"description": "Lifelike voices, transcription, music, and sound effects.",
 	"categories": [
 		"AUDIO",
 		"TTS",
 		"STT"
 	],
 	"author": "Harald Bregu",
+	"website": "https://elevenlabs.io",
 	"icon": "elevenlabs-light.svg",
 	"iconDark": "elevenlabs-dark.svg",
-	"authentication": "api-key",
+	"order": 4,
 	"apiKeyUrl": "https://elevenlabs.io/app/settings/api-keys",
-	"icon_dark_url": "/assets/elevenlabs-dark.svg",
-	"icon_light_url": "/assets/elevenlabs-light.svg"
+	"settings": {
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"apiKey": { "type": "string", "title": "API key", "format": "password" }
+			},
+			"required": ["apiKey"]
+		}
+	}
 }
