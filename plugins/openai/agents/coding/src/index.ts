@@ -1,6 +1,6 @@
 import { mkdir } from 'node:fs/promises';
-import type { CodingModel, CodingThinkingLevel } from '../../../../../../kucedr/src/shared/coding_types';
-import type { AgentModule, SdkAdapter } from '../../../../../../kucedr/src/main/coding/host/protocol';
+import type { CodingModel, CodingThinkingLevel } from '../../../../../../src/shared/coding_types';
+import type { AgentModule, HostIO, SdkAdapter } from '../../../../../../src/main/coding/host/protocol';
 import { AppServerRpc } from './rpc';
 
 type Item = {
@@ -21,6 +21,21 @@ type Model = {
 };
 
 const TOOL_ITEMS = ['fileChange', 'mcpToolCall', 'dynamicToolCall', 'collabToolCall', 'webSearch', 'imageView'];
+
+const CHATGPT = 'ChatGPT account';
+const API_KEY = 'OpenAI API key';
+
+const ask = async (io: HostIO, question: string, options?: string[]): Promise<string> => {
+	const response = await io.ask({
+		toolName: 'login',
+		input: question,
+		kind: 'input',
+		questions: [{ id: 'answer', question, ...(options ? { options } : { secret: true }) }],
+	});
+	const answer = response.answers?.answer;
+	if (!response.approved || !answer) throw new Error('Codex login cancelled.');
+	return answer;
+};
 
 const open = async (home: string, ephemeralCredentials = false): Promise<AppServerRpc> => {
 	await mkdir(home, { recursive: true });
@@ -219,8 +234,13 @@ const agent: AgentModule = {
 		};
 		io.signal.addEventListener('abort', abort, { once: true });
 		try {
-			if (apiKey) {
-				await rpc.request('account/login/start', { type: 'apiKey', apiKey });
+			const key =
+				apiKey ??
+				((await ask(io, 'Sign in to Codex with', [CHATGPT, API_KEY])) === API_KEY
+					? await ask(io, 'OpenAI API key')
+					: undefined);
+			if (key) {
+				await rpc.request('account/login/start', { type: 'apiKey', apiKey: key });
 				return { configured: true, type: 'api_key', source: home };
 			}
 			const login = await rpc.request<{ loginId: string; authUrl: string }>('account/login/start', {
