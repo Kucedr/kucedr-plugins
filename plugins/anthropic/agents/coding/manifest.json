@@ -1,0 +1,9 @@
+{
+	"title": "Claude Agent",
+	"description": "Claude Agent over ACP. Install it with: npm install -g @agentclientprotocol/claude-agent-acp",
+	"author": "Harald Bregu",
+	"metadata": {
+		"version": "1.0.0",
+		"entry": "dist/index.mjs"
+	}
+}
