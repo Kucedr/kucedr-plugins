@@ -1,5 +1,9 @@
 # Contributing a plugin
 
+You can either add your plugin to this repository (below) or keep it in your own git repository
+and register it in [plugins-register](https://github.com/Kucedr/plugins-register) with
+`repository`, plus `path` if your repository holds several plugins.
+
 1. Fork this repository and add `plugins/<your-plugin-id>/`:
 
    ```text
