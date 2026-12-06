@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { acpAgent } from '../../../../../../src/main/coding/host/acp';
+import { acpAgent } from '../../../../../src/main/coding/host/acp';
 import type { AgentModule } from '../../../../../../src/main/coding/host/protocol';
 
 // The claude-agent-acp adapter installed with this plugin, run as Node by Kucedr's own executable.

@@ -32,6 +32,7 @@ const Manifest = z
         iconDark: z.string().regex(ICON, 'must be a png, svg, jpg or webp file name').optional(),
         iconFullBleed: z.boolean().optional(),
         order: z.number().int().nonnegative().optional(),
+        retention: text.optional(),
         ...Object.fromEntries(PROVIDER_KEYS.map((k) => [k, z.any()])),
     })
     .strict();

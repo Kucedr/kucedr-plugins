@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { acpAgent } from '../../../../../../src/main/coding/host/acp';
+import { acpAgent } from '../../../../../src/main/coding/host/acp';
 
 // The droid binary from @factory/cli-<platform>-<arch>, installed with this plugin.
 const bundled = (): string | undefined => {

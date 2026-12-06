@@ -13,6 +13,7 @@
         "test": "node scripts/test-validate.mjs"
     },
     "devDependencies": {
+        "@agentclientprotocol/sdk": "2.8.0",
         "gray-matter": "^4.0.3",
         "zod": "^3.25.76"
     }

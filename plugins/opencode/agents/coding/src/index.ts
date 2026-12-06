@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { acpAgent } from '../../../../../../src/main/coding/host/acp';
-import { which } from '../../../../../../src/main/coding/harness/which';
+import { acpAgent } from '../../../../../src/main/coding/host/acp';
+import { which } from '../../../../../src/main/coding/harness/which';
 import type { AgentModule, HostIO } from '../../../../../../src/main/coding/host/protocol';
 
 const acp = acpAgent({
