@@ -193,38 +193,6 @@ function checkScript(dir, scriptId, errors) {
     }
 }
 
-// Mirrors readPluginAgent() in the app (src/main/plugins/agents/plugin_agent_read.ts).
-const Agent = z
-    .object({
-        title: text,
-        description: text.pipe(z.string().max(1024)),
-        author: text.optional(),
-        setup: z.enum(['model', 'key']).optional(),
-        providers: z.array(text).optional(),
-        authentication: z.literal('oauth2').optional(),
-        apiKeyUrl: z.string().url().refine((s) => s.startsWith('https://'), 'must be https').optional(),
-        default: z.boolean().optional(),
-        instructionFiles: z.array(text).optional(),
-        metadata: z.object({ version: text, entry: relPath }).strict(),
-    })
-    .strict();
-
-function checkAgent(dir, agentId, errors) {
-    const p = `agents/${agentId}/`;
-    if (!ID.test(agentId)) errors.push(`${p} folder name must be kebab-case`);
-    const file = join(dir, 'manifest.json');
-    if (!existsSync(file)) return errors.push(`${p}manifest.json is missing`);
-    let t;
-    try {
-        t = readJson(file);
-    } catch {
-        return errors.push(`${p}manifest.json is not valid JSON`);
-    }
-    const r = Agent.safeParse(t);
-    if (!r.success) return errors.push(...zodErrors(`${p}manifest.json: `, r.error));
-    if (!existsSync(join(dir, t.metadata.entry))) errors.push(`${p}${t.metadata.entry} (metadata.entry) does not exist`);
-}
-
 function checkPlugin(id) {
     const dir = join(ROOT, id);
     const errors = [];
@@ -262,7 +230,6 @@ function checkPlugin(id) {
     const mcpDirs = folders('mcp', ['README.md']);
     const skills = folders('skills');
     const scripts = folders('scripts');
-    const agents = folders('agents');
     const models = folders('models', ['README.md']);
 
     // mcp/<id>/manifest.json and models/<id>/manifest.json: one entry per folder, named after its id.
@@ -294,11 +261,10 @@ function checkPlugin(id) {
     for (const a of apps) checkApp(join(dir, 'apps', a), a, errors);
     for (const s of skills) checkSkill(join(dir, 'skills', s), s, errors);
     for (const s of scripts) checkScript(join(dir, 'scripts', s), s, errors);
-    for (const a of agents) checkAgent(join(dir, 'agents', a), a, errors);
 
     const isProvider = hasModels || PROVIDER_KEYS.some((k) => k in m);
-    if (!apps.length && !mcpDirs.length && !skills.length && !scripts.length && !agents.length && !isProvider) {
-        errors.push('must contain at least one app, MCP server, skill, script, agent, or provider field');
+    if (!apps.length && !mcpDirs.length && !skills.length && !scripts.length && !isProvider) {
+        errors.push('must contain at least one app, MCP server, skill, script, or provider field');
     }
     return errors;
 }

@@ -2,7 +2,7 @@
 	"schemaVersion": 5,
 	"id": "anthropic",
 	"title": "Anthropic",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Claude chat models for writing, coding, and analysis, and the Claude Agent for coding.",
 	"categories": [
 		"LLM"
