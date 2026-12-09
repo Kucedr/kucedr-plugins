@@ -5,6 +5,13 @@
 	"authentication": "api-key",
 	"url": "https://generativelanguage.googleapis.com/v1beta/openai",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+			"input": 0.3,
+			"cachedInput": 0.03,
+			"output": 2.5
+		},
 		"promptAttachments": [
 			{
 				"kind": "image",

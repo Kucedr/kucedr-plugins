@@ -5,6 +5,12 @@
 	"type": "large-language-model",
 	"url": "https://api.x.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://grok.com/news/grok-build-0-1",
+			"input": 1,
+			"output": 2
+		},
 		"protocol": "chat-completions",
 		"cache": {
 			"sessionHeader": "x-grok-conv-id"

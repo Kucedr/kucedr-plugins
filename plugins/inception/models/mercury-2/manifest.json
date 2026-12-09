@@ -5,6 +5,13 @@
 	"authentication": "api-key",
 	"url": "https://api.inceptionlabs.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://docs.inceptionlabs.ai/get-started/models",
+			"input": 0.25,
+			"cachedInput": 0.025,
+			"output": 0.75
+		},
 		"description": "Text reasoning model for chat, tool calling, and structured output.",
 		"protocol": "chat-completions",
 		"clampEffort": true,

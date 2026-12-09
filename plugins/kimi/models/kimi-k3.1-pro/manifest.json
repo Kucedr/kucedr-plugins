@@ -5,6 +5,14 @@
 	"authentication": "api-key",
 	"url": "https://api.moonshot.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://platform.kimi.ai/docs/pricing/chat",
+			"input": 2,
+			"cachedInput": 0.2,
+			"cacheWrite": 2,
+			"output": 10
+		},
 		"protocol": "chat-completions",
 		"effort": {
 			"path": "reasoning_effort"

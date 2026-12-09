@@ -5,6 +5,13 @@
 	"authentication": "api-key",
 	"url": "https://api.deepseek.com",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://api-docs.deepseek.com/quick_start/pricing/",
+			"input": 0.3,
+			"cachedInput": 0.006,
+			"output": 1.2
+		},
 		"protocol": "chat-completions",
 		"effort": {
 			"path": "reasoning_effort"

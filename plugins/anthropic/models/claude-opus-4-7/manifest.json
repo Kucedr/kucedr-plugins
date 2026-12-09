@@ -5,6 +5,14 @@
 	"authentication": "api-key",
 	"url": "https://api.anthropic.com",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://platform.claude.com/docs/en/about-claude/pricing",
+			"input": 5,
+			"cachedInput": 0.5,
+			"cacheWrite": 6.25,
+			"output": 25
+		},
 		"protocol": "messages",
 		"unsupportedOptions": [
 			"temperature",
