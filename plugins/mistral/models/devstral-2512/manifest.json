@@ -5,6 +5,12 @@
 	"authentication": "api-key",
 	"url": "https://api.mistral.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-05-20",
+			"url": "http://web.archive.org/web/20260520103142/https://mistral.ai/pricing",
+			"input": 0.4,
+			"output": 2
+		},
 		"promptAttachments": [],
 		"documentationUrl": "https://docs.mistral.ai/api/",
 		"documentationStatus": "verified",

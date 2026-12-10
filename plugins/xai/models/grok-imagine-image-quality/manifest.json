@@ -5,6 +5,11 @@
 	"type": "text-to-image-model",
 	"url": "https://api.x.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-11-01",
+			"url": "http://web.archive.org/web/20261101113129/https://docs.x.ai/developers/pricing",
+			"image": 0.05
+		},
 		"protocol": "images-sdk",
 		"documentationUrl": "https://docs.x.ai/developers/models",
 		"documentationStatus": "verified",
