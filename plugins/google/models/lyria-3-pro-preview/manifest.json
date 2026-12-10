@@ -5,6 +5,11 @@
 	"authentication": "api-key",
 	"url": "https://generativelanguage.googleapis.com/v1beta/openai",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://aistudio.google.com/docs/pricing#lyria-3",
+			"request": 0.08
+		},
 		"documentationUrl": "https://ai.google.dev/gemini-api/docs",
 		"documentationStatus": "verified",
 		"inputs": {

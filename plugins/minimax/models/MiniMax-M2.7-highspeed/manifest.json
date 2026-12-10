@@ -5,6 +5,14 @@
 	"authentication": "api-key",
 	"url": "https://api.minimax.io/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-10-02",
+			"url": "http://web.archive.org/web/20261002101511/https://platform.minimax.io/docs/pricing/overview",
+			"input": 0.6,
+			"cachedInput": 0.06,
+			"cacheWrite": 0.375,
+			"output": 2.4
+		},
 		"promptAttachments": [],
 		"documentationUrl": "https://platform.minimax.io/docs/api-reference/text-openai-api",
 		"documentationStatus": "verified",

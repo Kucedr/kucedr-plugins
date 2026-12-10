@@ -5,6 +5,11 @@
 	"type": "text-to-video-model",
 	"url": "https://api.x.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://docs.x.ai/developers/pricing#imagine-api-pricing",
+			"second": 0.08
+		},
 		"protocol": "videos",
 		"documentationUrl": "https://docs.x.ai/developers/models",
 		"documentationStatus": "verified",

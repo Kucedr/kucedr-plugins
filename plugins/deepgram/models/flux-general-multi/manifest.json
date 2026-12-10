@@ -10,6 +10,11 @@
 	"url": "https://api.deepgram.com/v1",
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://deepgram.com/pricing",
+			"minute": 0.0078
+		},
 		"protocol": "listen-v2",
 		"documentationUrl": "https://developers.deepgram.com/reference/speech-to-text/listen-flux",
 		"documentationStatus": "verified",

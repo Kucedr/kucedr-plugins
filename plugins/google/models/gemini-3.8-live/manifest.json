@@ -7,6 +7,15 @@
 	"location": "remote",
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://aistudio.google.com/docs/pricing#gemini-3.8-live",
+			"input": 0.75,
+			"audioInput": 3,
+			"imageInput": 1,
+			"output": 4.5,
+			"audioOutput": 12
+		},
 		"documentationUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
 		"documentationStatus": "verified",
 		"maxInputTokens": 131072,

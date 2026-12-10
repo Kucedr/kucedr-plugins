@@ -6,6 +6,11 @@
 	"url": "https://api.openai.com/v1",
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://developers.openai.com/api/docs/pricing",
+			"minute": 0.05
+		},
 		"protocol": "live",
 		"socketUrl": "wss://api.openai.com/v1/live/sessions",
 		"documentationUrl": "https://developers.openai.com/api/reference/resources/live/primary-websocket",

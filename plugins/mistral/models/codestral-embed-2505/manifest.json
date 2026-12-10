@@ -5,6 +5,11 @@
 	"type": "embedding-model",
 	"url": "https://api.mistral.ai/v1/embeddings",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://docs.mistral.ai/models/codestral-embed-25-05",
+			"input": 0.15
+		},
 		"documentationUrl": "https://docs.mistral.ai/models/codestral-embed-25-05",
 		"documentationStatus": "verified",
 		"inputs": {},

@@ -6,6 +6,11 @@
 	"url": "https://agent.deepgram.com/v1",
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://deepgram.com/pricing",
+			"minute": 0.075
+		},
 		"protocol": "agent",
 		"socketUrl": "wss://agent.deepgram.com/v1/agent/converse",
 		"documentationUrl": "https://developers.deepgram.com/docs/configure-voice-agent",

@@ -10,6 +10,13 @@
 	"default": true,
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://developers.openai.com/api/docs/pricing",
+			"audioInput": 2.5,
+			"output": 10,
+			"minute": 0.006
+		},
 		"protocol": "transcriptions",
 		"documentationUrl": "https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create",
 		"documentationStatus": "verified",

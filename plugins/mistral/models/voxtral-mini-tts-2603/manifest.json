@@ -5,6 +5,11 @@
 	"authentication": "api-key",
 	"url": "https://api.mistral.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://docs.mistral.ai/models/voxtral-tts-26-03",
+			"characters": 16
+		},
 		"documentationUrl": "https://docs.mistral.ai/api/endpoint/audio/speech",
 		"documentationStatus": "verified",
 		"inputs": {

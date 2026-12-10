@@ -5,6 +5,11 @@
 	"authentication": "api-key",
 	"url": "https://api.minimax.io/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://platform.minimax.io/docs/pricing/overview#models/image",
+			"image": 0.0035
+		},
 		"documentationUrl": "https://platform.minimax.io/docs/api-reference/image-generation-t2i",
 		"documentationStatus": "verified",
 		"inputs": {

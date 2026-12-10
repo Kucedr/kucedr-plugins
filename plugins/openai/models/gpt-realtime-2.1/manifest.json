@@ -7,6 +7,18 @@
 	"default": true,
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://developers.openai.com/api/docs/pricing",
+			"input": 4,
+			"cachedInput": 0.4,
+			"output": 24,
+			"audioInput": 32,
+			"cachedAudioInput": 0.4,
+			"audioOutput": 64,
+			"imageInput": 5,
+			"cachedImageInput": 0.5
+		},
 		"protocol": "realtime",
 		"documentationUrl": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
 		"documentationStatus": "verified",
