@@ -84,6 +84,9 @@ const McpServer = z
         url: z.string().startsWith('https://', 'must be https').optional(),
         command: text.optional(),
         args: z.array(z.string()).optional(),
+        // What the user fills in MCP Settings, and the request headers built from it ({name} = that setting).
+        settings: z.object({ inputSchema: z.object({ type: z.literal('object'), properties: z.record(z.string(), z.object({}).passthrough()) }).passthrough() }).strict().optional(),
+        headers: z.record(z.string().regex(/^[A-Za-z0-9-]+$/, 'must be a header name'), z.string()).optional(),
     })
     .passthrough()
     .refine((m) => !m.url !== !m.command, 'needs exactly one of url (remote) or command (local)');

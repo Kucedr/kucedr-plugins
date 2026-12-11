@@ -13,6 +13,8 @@ and register it in [plugins-register](https://github.com/Kucedr/plugins-register
      apps/<app-id>/              manifest.json + index.html, js, css
      mcp/<server-id>/            manifest.json (id, name, description, plus url for remote or command for local)
                                  + server files, local only; command runs from this folder
+                                 remote servers may add settings.inputSchema (fields Kucedr asks the user for)
+                                 and headers (request headers, where {name} is that setting's value)
      models/<model-id>/          provider only: manifest.json for one model it offers (id, name, type, ...)
      skills/<skill-id>/          SKILL.md
      scripts/<script-id>/        manifest.json + package.json (build to dist/), a Node script that prints HTML
