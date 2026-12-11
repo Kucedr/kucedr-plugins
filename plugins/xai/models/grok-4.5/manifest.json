@@ -5,6 +5,19 @@
 	"type": "large-language-model",
 	"url": "https://api.x.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://docs.grok.com/docs/models",
+			"input": 2,
+			"cachedInput": 0.3,
+			"output": 6,
+			"above": {
+				"inputTokens": 199999,
+				"input": 4,
+				"cachedInput": 0.6,
+				"output": 12
+			}
+		},
 		"protocol": "chat-completions",
 		"cache": {
 			"sessionHeader": "x-grok-conv-id"

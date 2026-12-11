@@ -10,6 +10,11 @@
 	"url": "https://api.elevenlabs.io/v1",
 	"sampleRate": 16000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://elevenlabs.io/pricing/api#pricing-table",
+			"minute": 0.003667
+		},
 		"protocol": "speech-to-text",
 		"documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
 		"documentationStatus": "verified",

@@ -10,6 +10,11 @@
 	"url": "https://api.deepgram.com/v1",
 	"sampleRate": 24000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://deepgram.com/pricing",
+			"minute": 0.0048
+		},
 		"protocol": "listen",
 		"documentationUrl": "https://developers.deepgram.com/docs/model",
 		"documentationStatus": "verified",

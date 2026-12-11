@@ -5,6 +5,13 @@
 	"authentication": "api-key",
 	"url": "https://api.inceptionlabs.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://docs.inceptionlabs.ai/get-started/models",
+			"input": 0.25,
+			"cachedInput": 0.025,
+			"output": 0.75
+		},
 		"description": "Code model for fill-in-the-middle completion and next-edit prediction; it does not support chat completions.",
 		"documentationUrl": "https://docs.inceptionlabs.ai/get-started/models",
 		"documentationStatus": "verified",

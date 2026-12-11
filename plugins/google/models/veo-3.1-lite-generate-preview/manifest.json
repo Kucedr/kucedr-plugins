@@ -5,6 +5,11 @@
 	"authentication": "api-key",
 	"url": "https://generativelanguage.googleapis.com/v1beta",
 	"metadata": {
+		"pricing": {
+			"date": "2026-10-01",
+			"url": "http://web.archive.org/web/20261001035256/https://ai.google.dev/gemini-api/docs/pricing",
+			"second": 0.05
+		},
 		"documentationUrl": "https://ai.google.dev/gemini-api/docs/models/veo-3.1-lite-generate-preview",
 		"documentationStatus": "verified",
 		"inputs": {

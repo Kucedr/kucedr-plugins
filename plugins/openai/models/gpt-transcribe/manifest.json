@@ -12,6 +12,11 @@
 	"sampleRate": 24000,
 	"location": "remote",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://developers.openai.com/api/docs/pricing",
+			"minute": 0.0045
+		},
 		"protocol": "transcriptions-intent",
 		"documentationUrl": "https://developers.openai.com/api/docs/guides/speech-to-text",
 		"documentationStatus": "verified",

@@ -6,6 +6,11 @@
 	"url": "https://api.elevenlabs.io/v1",
 	"default": true,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://elevenlabs.io/pricing/api#pricing-table",
+			"characters": 80
+		},
 		"protocol": "text-to-speech",
 		"documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
 		"documentationStatus": "verified",

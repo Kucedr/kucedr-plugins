@@ -5,6 +5,11 @@
 	"authentication": "api-key",
 	"url": "https://api.openai.com/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://developers.openai.com/api/docs/pricing",
+			"characters": 30
+		},
 		"protocol": "audio-speech",
 		"documentationUrl": "https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create",
 		"documentationStatus": "verified",

@@ -5,6 +5,11 @@
 	"authentication": "api-key",
 	"url": "https://api.elevenlabs.io/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://elevenlabs.io/pricing/api#pricing-table",
+			"second": 0.002
+		},
 		"protocol": "sound-generation",
 		"documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert",
 		"documentationStatus": "verified",

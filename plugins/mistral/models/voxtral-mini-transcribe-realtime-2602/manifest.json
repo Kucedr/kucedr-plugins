@@ -10,6 +10,11 @@
 	"url": "https://api.mistral.ai/v1",
 	"sampleRate": 16000,
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-26-02",
+			"minute": 0.006
+		},
 		"documentationUrl": "https://docs.mistral.ai/api/",
 		"documentationStatus": "verified",
 		"inputs": {

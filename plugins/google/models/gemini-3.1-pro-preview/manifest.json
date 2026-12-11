@@ -5,6 +5,19 @@
 	"authentication": "api-key",
 	"url": "https://generativelanguage.googleapis.com/v1beta/openai",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-09",
+			"url": "https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview",
+			"input": 2,
+			"cachedInput": 0.2,
+			"output": 12,
+			"above": {
+				"inputTokens": 200000,
+				"input": 4,
+				"cachedInput": 0.4,
+				"output": 18
+			}
+		},
 		"promptAttachments": [
 			{
 				"kind": "image",

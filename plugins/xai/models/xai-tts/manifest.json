@@ -5,6 +5,11 @@
 	"type": "text-to-speech-model",
 	"url": "https://api.x.ai/v1",
 	"metadata": {
+		"pricing": {
+			"date": "2026-12-10",
+			"url": "https://docs.x.ai/developers/pricing#voice-api-pricing",
+			"characters": 15
+		},
 		"protocol": "tts",
 		"documentationUrl": "https://docs.x.ai/developers/model-capabilities/audio/text-to-speech",
 		"documentationStatus": "verified",
